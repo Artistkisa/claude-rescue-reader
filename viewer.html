@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t8ayqmdPW0U48Ubq5N/ii+Q+RTnQ4ZUPpA7qtO1MDU8=' 'sha256-tMIvewdj4Er6it91vRKx68b9zhu5Sxm35MV7o9YOuqs=' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; script-src-attr 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src blob: data:; font-src data:; connect-src blob:; worker-src blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ep3a4efI8j9haPyIqXGYuS55K4LMEYCPsWHoeUWrldk=' 'sha256-tMIvewdj4Er6it91vRKx68b9zhu5Sxm35MV7o9YOuqs=' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com blob:; script-src-attr 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; img-src blob: data:; font-src data:; connect-src blob:; worker-src blob:; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Claude Rescue Reader — Local Claude Export Viewer</title>
@@ -3712,7 +3712,7 @@ const ROOT_ID='00000000-0000-4000-8000-000000000000';
 //  - orphan：主路径之后的孤儿消息分隔（已删除分支的残留等，不静默丢弃）
 // 分支导航元数据放在 brMeta（uuid -> {key,index,count}），不改动消息对象本身
 let brMeta={};
-function buildPath(msgs){const selected=workerDomainCore().tree({chat_messages:msgs},'longest',branchChoices);brMeta={};for(const message of selected.messages)if(message._branch)brMeta[message.uuid]=message._branch;return selected.messages;}
+function buildPath(msgs){const selected=workerDomainCore().tree({chat_messages:msgs},'longest',branchChoices);brMeta={};for(const message of selected.messages)if(message._branch)brMeta[message.uuid]=message._branch;return selected.messages.flatMap(message=>message._warning?[message._warning,message]:[message]);}
 
 function switchBranch(key,idx,ev){
   if(ev){ev.stopPropagation();ev.preventDefault();}
